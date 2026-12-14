@@ -80,8 +80,8 @@ public class ProductController {
         List<String> paths = new ArrayList<>();
 
         if (files != null) {
-            if (files.size() > 5) {
-                return ResponseEntity.badRequest().body("Максимум 5 фото");
+            if (files.size() > MAX_PRODUCT_PHOTOS) {
+                return ResponseEntity.badRequest().body("Максимум " + MAX_PRODUCT_PHOTOS + " фото");
             }
 
             for (MultipartFile file : files) {
