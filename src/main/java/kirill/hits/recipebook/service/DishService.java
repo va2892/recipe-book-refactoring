@@ -24,7 +24,7 @@ public class DishService {
     private final DishRepository dishRepository;
     private final ProductRepository productRepository;
 
-    private double round2(double value) {
+    private double roundToTwoDecimalPlaces(double value) {
         return BigDecimal.valueOf(value)
                 .setScale(2, RoundingMode.HALF_UP)
                 .doubleValue();
@@ -109,19 +109,19 @@ public class DishService {
         double carbs = NutritionCalculator.calculateCarbs(dish.getProducts());
 
         if (dish.getCalories() == null || dish.getCalories() == 0) {
-            dish.setCalories(round2(calories));
+            dish.setCalories(roundToTwoDecimalPlaces(calories));
         }
 
         if (dish.getProteins() == null || dish.getProteins() == 0) {
-            dish.setProteins(round2(proteins));
+            dish.setProteins(roundToTwoDecimalPlaces(proteins));
         }
 
         if (dish.getFats() == null || dish.getFats() == 0) {
-            dish.setFats(round2(fats));
+            dish.setFats(roundToTwoDecimalPlaces(fats));
         }
 
         if (dish.getCarbs() == null || dish.getCarbs() == 0) {
-            dish.setCarbs(round2(carbs));
+            dish.setCarbs(roundToTwoDecimalPlaces(carbs));
         }
 
         Set<Flag> allowedFlags = FlagValidator.calculateAllowedFlags( dish.getProducts() );
