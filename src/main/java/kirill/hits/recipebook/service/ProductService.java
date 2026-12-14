@@ -72,7 +72,7 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
-    public List<Product> search(String name) {
+    public List<Product> searchByName(String name) {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 

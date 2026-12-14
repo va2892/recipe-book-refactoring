@@ -68,7 +68,7 @@ public class ProductController {
 
     @GetMapping("/search")
     public List<Product> search(@RequestParam String name) {
-        return productService.search(name);
+        return productService.searchByName(name);
     }
 
     @PostMapping(value = "/with-images", consumes = "multipart/form-data")
