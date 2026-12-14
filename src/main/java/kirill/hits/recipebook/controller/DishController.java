@@ -24,11 +24,6 @@ public class DishController {
 
     private final DishService dishService;
 
-//    @GetMapping
-//    public List<Dish> getAll() {
-//        return dishService.getAll();
-//    }
-
     @GetMapping
     public List<Dish> getDishes(
             @RequestParam(required = false) DishCategory category,
