@@ -21,7 +21,7 @@ public class MacroParser {
 
         for (String macro : MACROS.keySet()) {
             if (name.toLowerCase().contains(macro)) {
-                return MACROS.get(macro); // 🔥 только первый найденный
+                return MACROS.get(macro);
             }
         }
 
