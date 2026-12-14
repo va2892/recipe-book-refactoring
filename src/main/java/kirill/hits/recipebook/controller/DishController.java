@@ -22,6 +22,8 @@ import java.util.List;
 @CrossOrigin
 public class DishController {
 
+    private static final int MAX_DISH_PHOTOS = 5;
+
     private final DishService dishService;
 
     @GetMapping
@@ -75,8 +77,8 @@ public class DishController {
 
         if (files != null) {
 
-            if (files.size() > 5) {
-                throw new RuntimeException("Максимум 5 фото");
+            if (files.size() > MAX_DISH_PHOTOS) {
+                throw new RuntimeException("Максимум" + MAX_DISH_PHOTOS + " фото");
             }
 
             for (MultipartFile file : files) {
@@ -117,8 +119,8 @@ public class DishController {
         // новые фото
         if (files != null) {
 
-            if (paths.size() + files.size() > 5) {
-                throw new RuntimeException("Максимум 5 фото");
+            if (paths.size() + files.size() > MAX_DISH_PHOTOS) {
+                throw new RuntimeException("Максимум " + MAX_DISH_PHOTOS + " фото");
             }
 
             for (MultipartFile file : files) {
