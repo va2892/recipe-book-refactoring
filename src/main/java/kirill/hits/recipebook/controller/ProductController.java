@@ -24,6 +24,8 @@ import java.util.List;
 @CrossOrigin
 public class ProductController {
 
+    private static final int MAX_PRODUCT_PHOTOS = 5;
+
     private final ProductService productService;
 
     @GetMapping
@@ -117,8 +119,8 @@ public class ProductController {
         // новые картинки
         if (files != null) {
 
-            if (paths.size() + files.size() > 5) {
-                throw new RuntimeException("Максимум 5 фото");
+            if (paths.size() + files.size() > MAX_PRODUCT_PHOTOS) {
+                throw new RuntimeException("Максимум " + MAX_PRODUCT_PHOTOS + " фото");
             }
 
             for (MultipartFile file : files) {
