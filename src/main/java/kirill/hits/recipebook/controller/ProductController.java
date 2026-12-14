@@ -37,7 +37,7 @@ public class ProductController {
             @RequestParam(defaultValue = "name") String sortBy,
             @RequestParam(defaultValue = "asc") String direction
     ) {
-        return productService.findAll(name, category, cookingType, vegan, glutenFree, sugarFree, sortBy, direction);
+        return productService.findFilteredAndSortedProducts(name, category, cookingType, vegan, glutenFree, sugarFree, sortBy, direction);
     }
 
     @GetMapping("/{id}")

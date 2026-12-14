@@ -76,7 +76,7 @@ public class ProductService {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 
-    public List<Product> findAll(String name, ProductCategory category, CookingType cookingType, Boolean vegan, Boolean glutenFree, Boolean sugarFree, String sortBy, String direction) {
+    public List<Product> findFilteredAndSortedProducts(String name, ProductCategory category, CookingType cookingType, Boolean vegan, Boolean glutenFree, Boolean sugarFree, String sortBy, String direction) {
         List<Product> products = productRepository.findAll();
 
         return products.stream()
