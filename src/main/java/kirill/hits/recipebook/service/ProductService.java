@@ -112,8 +112,6 @@ public class ProductService {
                                 p.isSugarFree() == sugarFree
                 )
 
-                // 🔃 Сортировка
-
                 .sorted((a, b) -> {
 
                     int cmp = 0;
