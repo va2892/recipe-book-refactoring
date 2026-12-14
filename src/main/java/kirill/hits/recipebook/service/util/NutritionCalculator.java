@@ -8,6 +8,7 @@ import java.util.List;
 public class NutritionCalculator {
 
     private static final double NUTRITION_REFERENCE_GRAMS = 100.0;
+    private static final double ROUNDING_FACTOR = 100.0;
 
     public static double calculateCalories( List<DishProduct> items) {
         double total = 0;
@@ -54,6 +55,6 @@ public class NutritionCalculator {
     }
 
     private static double round(double value) {
-        return Math.round(value * 100.0) / 100.0;
+        return Math.round(value * ROUNDING_FACTOR) / ROUNDING_FACTOR;
     }
 }
