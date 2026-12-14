@@ -33,7 +33,7 @@ public class MacroParser {
 
         for (String macro : MACROS.keySet()) {
             if (name.toLowerCase().contains(macro)) {
-                return name.replaceFirst("(?i)" + macro, "").trim(); // 🔥 удаляем только один
+                return name.replaceFirst("(?i)" + macro, "").trim();
             }
         }
 
