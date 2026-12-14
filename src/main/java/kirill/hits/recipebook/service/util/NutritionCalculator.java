@@ -6,12 +6,15 @@ import kirill.hits.recipebook.model.Product;
 import java.util.List;
 
 public class NutritionCalculator {
+
+    private static final double NUTRITION_REFERENCE_GRAMS = 100.0;
+
     public static double calculateCalories( List<DishProduct> items) {
         double total = 0;
 
         for (DishProduct dp : items) {
             Product p = dp.getProduct();
-            total += p.getCalories() * dp.getAmount() / 100.0;
+            total += p.getCalories() * dp.getAmount() / NUTRITION_REFERENCE_GRAMS;
         }
 
         return round(total);
@@ -22,7 +25,7 @@ public class NutritionCalculator {
 
         for (DishProduct dp : items) {
             Product p = dp.getProduct();
-            total += p.getProteins() * dp.getAmount() / 100.0;
+            total += p.getProteins() * dp.getAmount() / NUTRITION_REFERENCE_GRAMS;
         }
 
         return round(total);
@@ -33,7 +36,7 @@ public class NutritionCalculator {
 
         for (DishProduct dp : items) {
             Product p = dp.getProduct();
-            total += p.getFats() * dp.getAmount() / 100.0;
+            total += p.getFats() * dp.getAmount() / NUTRITION_REFERENCE_GRAMS;
         }
 
         return round(total);
@@ -44,7 +47,7 @@ public class NutritionCalculator {
 
         for (DishProduct dp : items) {
             Product p = dp.getProduct();
-            total += p.getCarbs() * dp.getAmount() / 100.0;
+            total += p.getCarbs() * dp.getAmount() / NUTRITION_REFERENCE_GRAMS;
         }
 
         return round(total);
