@@ -82,7 +82,7 @@ public class Product {
     }
 
     @PreUpdate
-    public void onUpdate() {
+    private void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
 
