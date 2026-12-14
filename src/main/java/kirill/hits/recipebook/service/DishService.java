@@ -13,7 +13,6 @@ import kirill.hits.recipebook.service.util.NutritionCalculator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.*;
-import java.util.stream.Collectors;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
@@ -31,7 +30,7 @@ public class DishService {
     }
 
     public Dish create(Dish dish) {
-        processDish(dish);
+        prepareDishForSaving(dish);
         return dishRepository.save(dish);
     }
 
@@ -75,7 +74,7 @@ public class DishService {
             }
         }
 
-        processDish(existing);
+        prepareDishForSaving(existing);
 
         return dishRepository.save(existing);
     }
@@ -84,7 +83,7 @@ public class DishService {
         dishRepository.deleteById(id);
     }
 
-    private void processDish(Dish dish) {
+    private void prepareDishForSaving(Dish dish) {
         DishCategory macroCategory = MacroParser.parseCategory(dish.getName());
 
         if (dish.getCategory() == null && macroCategory != null) {
