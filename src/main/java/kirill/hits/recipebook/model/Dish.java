@@ -71,7 +71,7 @@ public class Dish {
     private LocalDateTime updatedAt;
 
     @PrePersist
-    public void onCreate() {
+    private void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
