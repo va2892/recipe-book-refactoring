@@ -142,32 +142,6 @@ public class DishService {
                 .sum();
     }
 
-    private void validateDishFlags(Dish dish, Set<Flag> productFlags) {
-
-        if (dish.getFlags() == null) return;
-
-        if (dish.getFlags().contains(Flag.VEGAN)) {
-            boolean allVegan = productFlags.contains(Flag.VEGAN);
-            if (!allVegan) {
-                throw new RuntimeException("Нельзя установить VEGAN — не все продукты веганские");
-            }
-        }
-
-        if (dish.getFlags().contains(Flag.GLUTEN_FREE)) {
-            boolean allGlutenFree = productFlags.contains(Flag.GLUTEN_FREE);
-            if (!allGlutenFree) {
-                throw new RuntimeException("Нельзя установить GLUTEN_FREE — есть продукты с глютеном");
-            }
-        }
-
-        if (dish.getFlags().contains(Flag.SUGAR_FREE)) {
-            boolean allSugarFree = productFlags.contains(Flag.SUGAR_FREE);
-            if (!allSugarFree) {
-                throw new RuntimeException("Нельзя установить SUGAR_FREE — есть сахар в продуктах");
-            }
-        }
-    }
-
     public List<Dish> filter(DishCategory category,
                              String name,
                              Boolean vegan,
