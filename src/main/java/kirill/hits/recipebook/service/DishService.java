@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.function.Consumer;
 
 @Service
 @RequiredArgsConstructor
@@ -83,6 +84,16 @@ public class DishService {
         dishRepository.deleteById(id);
     }
 
+    private void setNutrientIfMissing(
+            Double currentValue,
+            double calculatedValue,
+            Consumer<Double> setter
+    ) {
+        if (currentValue == null || currentValue == 0) {
+                setter.accept(roundToTwoDecimalPlaces(calculatedValue));
+        }
+    }
+
     private void prepareDishForSaving(Dish dish) {
         DishCategory macroCategory = MacroParser.parseCategory(dish.getName());
 
@@ -107,21 +118,10 @@ public class DishService {
         double fats = NutritionCalculator.calculateFats(dish.getProducts());
         double carbs = NutritionCalculator.calculateCarbs(dish.getProducts());
 
-        if (dish.getCalories() == null || dish.getCalories() == 0) {
-            dish.setCalories(roundToTwoDecimalPlaces(calories));
-        }
-
-        if (dish.getProteins() == null || dish.getProteins() == 0) {
-            dish.setProteins(roundToTwoDecimalPlaces(proteins));
-        }
-
-        if (dish.getFats() == null || dish.getFats() == 0) {
-            dish.setFats(roundToTwoDecimalPlaces(fats));
-        }
-
-        if (dish.getCarbs() == null || dish.getCarbs() == 0) {
-            dish.setCarbs(roundToTwoDecimalPlaces(carbs));
-        }
+        setNutrientIfMissing(dish.getCalories(), calories, dish::setCalories);
+        setNutrientIfMissing(dish.getProteins(), proteins, dish::setProteins);
+        setNutrientIfMissing(dish.getFats(), fats, dish::setFats);
+        setNutrientIfMissing(dish.getCarbs(), carbs, dish::setCarbs);
 
         Set<Flag> allowedFlags = FlagValidator.calculateAllowedFlags( dish.getProducts() );
 
