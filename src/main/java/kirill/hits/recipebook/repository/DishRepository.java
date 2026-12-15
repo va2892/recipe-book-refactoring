@@ -3,13 +3,12 @@ package kirill.hits.recipebook.repository;
 import kirill.hits.recipebook.model.Dish;
 import kirill.hits.recipebook.model.enums.DishCategory;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface DishRepository extends JpaRepository<Dish, Long>, JpaSpecificationExecutor<Dish> {
+public interface DishRepository extends JpaRepository<Dish, Long> {
 
     List<Dish> findByNameContainingIgnoreCase(String name);
     List<Dish> findByCategory(DishCategory category);
