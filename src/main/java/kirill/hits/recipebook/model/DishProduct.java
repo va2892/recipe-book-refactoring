@@ -5,7 +5,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import kirill.hits.recipebook.model.enums.Flag;
 import lombok.*;
+
+import java.util.Set;
 
 @Entity
 @Table(name = "dish_products")
@@ -36,5 +39,10 @@ public class DishProduct {
     @JsonIgnore
     public Long getProductId() {
         return product.getId();
+    }
+
+    @JsonIgnore
+    public Set<Flag> getProductFlags() {
+        return product.getFlags();
     }
 }

@@ -17,7 +17,7 @@ public class FlagValidator {
                 ));
 
         for (DishProduct dp : items) {
-            Set<Flag> productFlags = dp.getProduct().getFlags();
+            Set<Flag> productFlags = dp.getProductFlags();
             allowed.retainAll(productFlags);
         }
 
