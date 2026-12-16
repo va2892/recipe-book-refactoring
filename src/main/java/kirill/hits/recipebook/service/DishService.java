@@ -63,7 +63,7 @@ public class DishService {
         if (dish.getProducts() != null) {
             for (DishProduct dp : dish.getProducts()) {
 
-                Product product = productRepository.findById(dp.getProduct().getId())
+                Product product = productRepository.findById(dp.getProductId())
                         .orElseThrow(() -> new RuntimeException("Product not found"));
 
                 DishProduct newDp = new DishProduct();
