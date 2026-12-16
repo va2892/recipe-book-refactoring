@@ -1,6 +1,7 @@
 package kirill.hits.recipebook.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -31,4 +32,9 @@ public class DishProduct {
     @NotNull
     @Min(1)
     private Double amount;
+
+    @JsonIgnore
+    public Long getProductId() {
+        return product.getId();
+    }
 }
