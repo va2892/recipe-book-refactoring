@@ -64,8 +64,7 @@ public class DishService {
             for (DishProduct dp : dish.getProducts()) {
                 Product product = productRepository
                         .findById(dp.getProductId())
-                        .orElseThrow(() ->
-                                new RuntimeException("Product not found"));
+                        .orElseThrow(() -> new RuntimeException("Product not found"));
 
                 DishProduct newDp = new DishProduct();
                 newDp.setProduct(product);
@@ -101,25 +100,30 @@ public class DishService {
         }
     }
 
-    private void prepareDishForSaving(Dish dish) {
+    private void prepareDishNameAndCategory(Dish dish) {
         DishCategory macroCategory = MacroParser.parseCategory(dish.getName());
 
         if (dish.getCategory() == null && macroCategory != null) {
             dish.setCategory(macroCategory);
         }
 
-        dish.setName( MacroParser.cleanName( dish.getName() ) );
+        dish.setName(MacroParser.cleanName(dish.getName()));
+    }
 
-
+    private void resolveDishProducts(Dish dish) {
         if (dish.getProducts() != null) {
             for (DishProduct dp : dish.getProducts()) {
-                Product fullProduct = productRepository.findById(dp.getProductId()).orElseThrow(() -> new RuntimeException("Product not found"));
+                Product fullProduct = productRepository
+                        .findById(dp.getProductId())
+                        .orElseThrow(() -> new RuntimeException("Product not found"));
 
                 dp.setProduct(fullProduct);
                 dp.setDish(dish);
             }
         }
+    }
 
+    private void fillMissingNutrients(Dish dish) {
         double calories = NutritionCalculator.calculateCalories(dish.getProducts());
         double proteins = NutritionCalculator.calculateProteins(dish.getProducts());
         double fats = NutritionCalculator.calculateFats(dish.getProducts());
@@ -129,10 +133,18 @@ public class DishService {
         setNutrientIfMissing(dish.getProteins(), proteins, dish::setProteins);
         setNutrientIfMissing(dish.getFats(), fats, dish::setFats);
         setNutrientIfMissing(dish.getCarbs(), carbs, dish::setCarbs);
+    }
 
-        Set<Flag> allowedFlags = FlagValidator.calculateAllowedFlags( dish.getProducts() );
-
+    private void filterDishFlags(Dish dish) {
+        Set<Flag> allowedFlags = FlagValidator.calculateAllowedFlags(dish.getProducts());
         dish.getFlags().retainAll(allowedFlags);
+    }
+
+    private void prepareDishForSaving(Dish dish) {
+        prepareDishNameAndCategory(dish);
+        resolveDishProducts(dish);
+        fillMissingNutrients(dish);
+        filterDishFlags(dish);
     }
 
     public double calculateCalories(Dish dish) {

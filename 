@@ -1,0 +1,23 @@
+refactor: extract methods from DishService.update
+
+Недостаток: длинный метод (Long Method)
+
+Метод рефакторинга: выделение метода (Extract Method)
+
+Обоснование: обновление полей блюда и обновление списка ингредиентов это отдельная логика, поэтому они выделены в отдельные методы
+
+Вывод: уменьшена длина метода update(), улучшена читаемость кода и упрощено его сопровождение и расширяемость
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# Date:      Sun Dec 20 15:28:27 2026 +0300
+#
+# On branch main
+# Your branch is up to date with 'origin/main'.
+#
+# Changes to be committed:
+#	deleted:    frontend/src/App.test.tsx
+#	modified:   src/main/java/kirill/hits/recipebook/repository/DishProductRepository.java
+#	modified:   src/main/java/kirill/hits/recipebook/service/DishService.java
+Refs #23
