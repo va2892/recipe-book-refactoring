@@ -96,7 +96,7 @@ public class DishService {
             Consumer<Double> setter
     ) {
         if (currentValue == null || currentValue == 0) {
-                setter.accept(roundToTwoDecimalPlaces(calculatedValue));
+            setter.accept(roundToTwoDecimalPlaces(calculatedValue));
         }
     }
 

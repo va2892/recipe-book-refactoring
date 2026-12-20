@@ -9,6 +9,8 @@ import kirill.hits.recipebook.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
+import java.util.Comparator;
+import java.util.Map;
 
 import java.util.List;
 
@@ -19,6 +21,19 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final DishProductRepository dishProductRepository;
 
+    private static final Comparator<Product> DEFAULT_COMPARATOR =
+            Comparator.comparing(
+                    Product::getName,
+                    String.CASE_INSENSITIVE_ORDER
+            );
+
+    private static final Map<String, Comparator<Product>> SORT_COMPARATORS =
+            Map.of(
+                    "calories", Comparator.comparingDouble(Product::getCalories),
+                    "proteins", Comparator.comparingDouble(Product::getProteins),
+                    "fats", Comparator.comparingDouble(Product::getFats),
+                    "carbs", Comparator.comparingDouble(Product::getCarbs)
+            );
 
     public Product create(Product product) throws BadRequestException {
         return productRepository.save(product);
@@ -113,30 +128,9 @@ public class ProductService {
                 )
 
                 .sorted((a, b) -> {
+                    Comparator<Product> comparator = SORT_COMPARATORS.getOrDefault(sortBy, DEFAULT_COMPARATOR);
 
-                    int cmp = 0;
-
-                    switch (sortBy) {
-
-                        case "calories":
-                            cmp = Double.compare(a.getCalories(), b.getCalories());
-                            break;
-
-                        case "proteins":
-                            cmp = Double.compare(a.getProteins(), b.getProteins());
-                            break;
-
-                        case "fats":
-                            cmp = Double.compare(a.getFats(), b.getFats());
-                            break;
-
-                        case "carbs":
-                            cmp = Double.compare(a.getCarbs(), b.getCarbs());
-                            break;
-
-                        default:
-                            cmp = a.getName().compareToIgnoreCase(b.getName());
-                    }
+                    int cmp = comparator.compare(a, b);
 
                     return direction.equals("desc") ? -cmp : cmp;
                 })
