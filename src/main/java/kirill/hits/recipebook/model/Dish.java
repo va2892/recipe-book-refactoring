@@ -81,4 +81,17 @@ public class Dish {
         updatedAt = LocalDateTime.now();
     }
 
+    public void updateDishFields(Dish dish) {
+        this.setName(dish.getName());
+        this.setPortionSize(dish.getPortionSize());
+        this.setCategory(dish.getCategory());
+        this.setFlags(new HashSet<>(dish.getFlags()));
+
+        this.setCalories(dish.getCalories());
+        this.setProteins(dish.getProteins());
+        this.setFats(dish.getFats());
+        this.setCarbs(dish.getCarbs());
+
+        this.setImages(new ArrayList<>(dish.getImages()));
+    }
 }

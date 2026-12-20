@@ -43,20 +43,6 @@ public class DishService {
         return dishRepository.findById(id).orElseThrow( () -> new RuntimeException("Dish not found") );
     }
 
-    private void updateDishFields(Dish existing, Dish dish) {
-        existing.setName(dish.getName());
-        existing.setPortionSize(dish.getPortionSize());
-        existing.setCategory(dish.getCategory());
-        existing.setFlags(new HashSet<>(dish.getFlags()));
-
-        existing.setCalories(dish.getCalories());
-        existing.setProteins(dish.getProteins());
-        existing.setFats(dish.getFats());
-        existing.setCarbs(dish.getCarbs());
-
-        existing.setImages(new ArrayList<>(dish.getImages()));
-    }
-
     private void updateDishProducts(Dish existing, Dish dish) {
         existing.getProducts().clear();
 
@@ -79,7 +65,7 @@ public class DishService {
     public Dish update(Long id, Dish dish) {
         Dish existing = getById(id);
 
-        updateDishFields(existing, dish);
+        existing.updateDishFields(dish);
         updateDishProducts(existing, dish);
         prepareDishForSaving(existing);
 
