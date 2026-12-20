@@ -7,11 +7,14 @@ import kirill.hits.recipebook.model.enums.DishCategory;
 import kirill.hits.recipebook.model.enums.Flag;
 import lombok.*;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 @Entity
 @Table(name = "dishes")
@@ -93,5 +96,28 @@ public class Dish {
         this.setCarbs(dish.getCarbs());
 
         this.setImages(new ArrayList<>(dish.getImages()));
+    }
+
+    private void setNutrientIfMissing(
+            Double currentValue,
+            double calculatedValue,
+            Consumer<Double> setter
+    ) {
+        if (currentValue == null || currentValue == 0) {
+            setter.accept(roundToTwoDecimalPlaces(calculatedValue));
+        }
+    }
+
+    private double roundToTwoDecimalPlaces(double value) {
+        return BigDecimal.valueOf(value)
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
+    }
+
+    public void fillMissingNutrients(double calories, double proteins, double fats, double carbs) {
+        setNutrientIfMissing(this.calories, calories, this::setCalories);
+        setNutrientIfMissing(this.proteins, proteins, this::setProteins);
+        setNutrientIfMissing(this.fats, fats, this::setFats);
+        setNutrientIfMissing(this.carbs, carbs, this::setCarbs);
     }
 }

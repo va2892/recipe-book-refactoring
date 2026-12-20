@@ -24,12 +24,6 @@ public class DishService {
     private final DishRepository dishRepository;
     private final ProductRepository productRepository;
 
-    private double roundToTwoDecimalPlaces(double value) {
-        return BigDecimal.valueOf(value)
-                .setScale(2, RoundingMode.HALF_UP)
-                .doubleValue();
-    }
-
     public Dish create(Dish dish) {
         prepareDishForSaving(dish);
         return dishRepository.save(dish);
@@ -76,16 +70,6 @@ public class DishService {
         dishRepository.deleteById(id);
     }
 
-    private void setNutrientIfMissing(
-            Double currentValue,
-            double calculatedValue,
-            Consumer<Double> setter
-    ) {
-        if (currentValue == null || currentValue == 0) {
-            setter.accept(roundToTwoDecimalPlaces(calculatedValue));
-        }
-    }
-
     private void prepareDishNameAndCategory(Dish dish) {
         DishCategory macroCategory = MacroParser.parseCategory(dish.getName());
 
@@ -115,10 +99,7 @@ public class DishService {
         double fats = NutritionCalculator.calculateFats(dish.getProducts());
         double carbs = NutritionCalculator.calculateCarbs(dish.getProducts());
 
-        setNutrientIfMissing(dish.getCalories(), calories, dish::setCalories);
-        setNutrientIfMissing(dish.getProteins(), proteins, dish::setProteins);
-        setNutrientIfMissing(dish.getFats(), fats, dish::setFats);
-        setNutrientIfMissing(dish.getCarbs(), carbs, dish::setCarbs);
+        dish.fillMissingNutrients(calories, proteins, fats, carbs);
     }
 
     private void filterDishFlags(Dish dish) {
