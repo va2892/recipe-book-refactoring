@@ -43,9 +43,7 @@ public class DishService {
         return dishRepository.findById(id).orElseThrow( () -> new RuntimeException("Dish not found") );
     }
 
-    public Dish update(Long id, Dish dish) {
-        Dish existing = getById(id);
-
+    private void updateDishFields(Dish existing, Dish dish) {
         existing.setName(dish.getName());
         existing.setPortionSize(dish.getPortionSize());
         existing.setCategory(dish.getCategory());
@@ -57,14 +55,17 @@ public class DishService {
         existing.setCarbs(dish.getCarbs());
 
         existing.setImages(new ArrayList<>(dish.getImages()));
+    }
 
+    private void updateDishProducts(Dish existing, Dish dish) {
         existing.getProducts().clear();
 
         if (dish.getProducts() != null) {
             for (DishProduct dp : dish.getProducts()) {
-
-                Product product = productRepository.findById(dp.getProductId())
-                        .orElseThrow(() -> new RuntimeException("Product not found"));
+                Product product = productRepository
+                        .findById(dp.getProductId())
+                        .orElseThrow(() ->
+                                new RuntimeException("Product not found"));
 
                 DishProduct newDp = new DishProduct();
                 newDp.setProduct(product);
@@ -74,7 +75,13 @@ public class DishService {
                 existing.getProducts().add(newDp);
             }
         }
+    }
 
+    public Dish update(Long id, Dish dish) {
+        Dish existing = getById(id);
+
+        updateDishFields(existing, dish);
+        updateDishProducts(existing, dish);
         prepareDishForSaving(existing);
 
         return dishRepository.save(existing);
