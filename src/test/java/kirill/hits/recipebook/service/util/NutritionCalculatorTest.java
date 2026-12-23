@@ -5,6 +5,7 @@ import kirill.hits.recipebook.model.Product;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -83,6 +84,65 @@ public class NutritionCalculatorTest {
         );
 
         assertEquals(20, NutritionCalculator.calculateCarbs(items), 0.001);
+    }
+
+    @Test
+    @DisplayName("Расчет различных нутриентов нескольких продуктов")
+    void shouldCalculateMixedNutrientsCorrectly() {
+        Product p1 = createProduct(100, 10, 5, 20);
+        Product p2 = createProduct(240, 14, 8, 30);
+
+        List<DishProduct> items = List.of(
+                createDishProduct(p1, 100),
+                createDishProduct(p2, 50)
+        );
+
+        assertEquals(220, NutritionCalculator.calculateCalories(items), 0.001);
+        assertEquals(17, NutritionCalculator.calculateProteins(items), 0.001);
+        assertEquals(9, NutritionCalculator.calculateFats(items), 0.001);
+        assertEquals(35, NutritionCalculator.calculateCarbs(items), 0.001);
+    }
+
+    @Test
+    @DisplayName("Расчет КБЖУ при большом количестве ингредиентов")
+    void shouldHandleLargeAmountOfIngredients() {
+        Product p = createProduct(100, 10, 5, 20);
+
+        List<DishProduct> items = new ArrayList<>();
+
+        for (int i = 0; i < 100; i++) {
+            items.add(createDishProduct(p, 50));
+        }
+
+        assertEquals(5000, NutritionCalculator.calculateCalories(items), 0.001);
+        assertEquals(500, NutritionCalculator.calculateProteins(items), 0.001);
+        assertEquals(250, NutritionCalculator.calculateFats(items), 0.001);
+        assertEquals(1000, NutritionCalculator.calculateCarbs(items), 0.001);
+    }
+
+    @Test
+    @DisplayName("Проверка граничных значений округления")
+    void shouldRoundBoundaryValuesCorrectly() {
+        Product p1 = createProduct(1.124, 0, 0, 0);
+        Product p2 = createProduct(1.125, 0, 0, 0);
+        Product p3 = createProduct(1.126, 0, 0, 0);
+
+        assertEquals(1.12, NutritionCalculator.calculateCalories(List.of(createDishProduct(p1, 100))), 0.001);
+        assertEquals(1.13, NutritionCalculator.calculateCalories(List.of(createDishProduct(p2, 100))), 0.001);
+        assertEquals(1.13, NutritionCalculator.calculateCalories(List.of(createDishProduct(p3, 100))), 0.001);
+    }
+
+    @Test
+    @DisplayName("Округление выполняется после суммирования")
+    void shouldRoundAfterSummation() {
+        Product p = createProduct(1.125, 0, 0, 0);
+
+        List<DishProduct> items = List.of(
+                createDishProduct(p, 100),
+                createDishProduct(p, 100)
+        );
+
+        assertEquals(2.25, NutritionCalculator.calculateCalories(items), 0.001);
     }
 
     @Test
